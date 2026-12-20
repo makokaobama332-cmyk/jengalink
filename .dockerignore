@@ -1,0 +1,14 @@
+**/.git
+**/node_modules
+**/.DS_Store
+**/*.log
+**/.env
+**/.env.*
+
+# Never send live accounts, uploads, or SQLite files in the build context.
+# DATA_DIR is a separate volume; the static location files below are re-included.
+**/data/*
+!**/data/kenya-locations.json
+!**/data/kenya-locations-LICENSE.txt
+!**/data/tanzania-locations.json
+!**/data/tanzania-locations-LICENSE.txt

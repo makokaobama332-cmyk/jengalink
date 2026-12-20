@@ -1,0 +1,9 @@
+# Live-reload override:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+services:
+  backend:
+    command: ["npm", "run", "dev"]
+    volumes:
+      - ./server.js:/app/server.js:ro
+      - ./package.json:/app/package.json:ro
+      - ../buildlink.frontend:/usr/share/buildlink/frontend:ro

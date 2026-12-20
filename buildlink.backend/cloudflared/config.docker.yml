@@ -1,0 +1,12 @@
+# Cloudflare Tunnel config for the Docker Compose network.
+# The public hostnames stay the same as the original local config; only the
+# upstream service changes from 127.0.0.1:3000 to the Compose service name.
+tunnel: 5a6e8ef8-f1b2-4328-9d7e-96042580cce5
+credentials-file: /etc/cloudflared/credentials.json
+
+ingress:
+  - hostname: getjengalink.co.ke
+    service: http://backend:3000
+  - hostname: www.getjengalink.co.ke
+    service: http://backend:3000
+  - service: http_status:404

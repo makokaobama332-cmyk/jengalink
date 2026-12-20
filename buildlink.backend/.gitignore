@@ -1,0 +1,16 @@
+node_modules/
+
+# Local Docker Compose secrets. Keep a copy of .env.example instead.
+.env
+
+# Live accounts, project requests, uploads, and database files stay on this computer.
+data/users.json
+data/requests.json
+data/ratings.json
+data/feedback-media.json
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/backups/
+data/media/
+data/verification-documents/

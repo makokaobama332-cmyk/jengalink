@@ -1,0 +1,27 @@
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: buildlink.backend/Dockerfile
+    image: buildlink-backend:local
+    container_name: buildlink-backend
+    init: true
+    restart: unless-stopped
+    ports:
+      # Set HOST_IP=0.0.0.0 only when you intend to expose the port beyond this machine.
+      - "${HOST_IP:-127.0.0.1}:${HOST_PORT:-3000}:${PORT:-3000}"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HOST: 0.0.0.0
+      PORT: ${PORT:-3000}
+      DATA_DIR: /var/lib/buildlink
+      FRONTEND_DIR: /usr/share/buildlink/frontend
+      NODE_ENV: ${NODE_ENV:-development}
+    volumes:
+      - buildlink-data:/var/lib/buildlink
+    stop_grace_period: 10s
+
+volumes:
+  buildlink-data:

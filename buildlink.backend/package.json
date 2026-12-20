@@ -1,0 +1,15 @@
+{
+  "name": "buildlink-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local API and web server for the JengaLink marketplace demo",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node start-site.js",
+    "serve": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

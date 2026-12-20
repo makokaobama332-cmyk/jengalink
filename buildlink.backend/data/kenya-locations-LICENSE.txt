@@ -1,0 +1,11 @@
+Kenya administrative divisions
+
+Source: Open Admin Data
+https://github.com/open-admin-data/kenya-administrative-divisions
+https://openadmindata.org/ke/
+
+License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+This file is a county, sub-county, and ward list derived from that dataset.
+Coordinates and other fields from the source are not included.

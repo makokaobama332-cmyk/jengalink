@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Create a JengaLink account for construction professionals and building suppliers in Kenya." />
+    <title>Join JengaLink | Professionals and Suppliers</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#1f3d32" />
+    <script src="pwa.js" defer></script>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="sweetalert2.min.css" />
+  </head>
+  <body>
+    <main class="join-page">
+      <header class="join-header">
+        <a class="brand" href="/" aria-label="JengaLink home">
+          <span class="brand-mark">J</span>
+          <span>JengaLink</span>
+        </a>
+        <div class="join-header-actions">
+          <label class="login-language-control" for="join-language-switch">
+            <span class="visually-hidden">Change language</span>
+            <select id="join-language-switch" class="language-switch" data-language-switch aria-label="Change language">
+              <option value="en">English</option>
+              <option value="sw">Kiswahili</option>
+            </select>
+          </label>
+          <a class="btn btn-secondary" href="/login">Sign in</a>
+        </div>
+      </header>
+
+      <section class="join-intro">
+        <p class="eyebrow">Grow with JengaLink</p>
+        <h1>Bring your skills or building supplies to more projects.</h1>
+        <p>Create a supplier/professional account. Our team reviews your credentials or trading license before your listing is recommended to clients.</p>
+      </section>
+
+      <section class="join-card" aria-labelledby="join-heading">
+        <h2 id="join-heading">Choose your account type</h2>
+        <div class="join-role-options" role="group" aria-label="Supplier or professional account type">
+          <button type="button" class="join-role-option is-active" data-provider-type="professional" aria-pressed="true">Professional</button>
+          <button type="button" class="join-role-option" data-provider-type="supplier" aria-pressed="false">Supplier</button>
+        </div>
+
+        <form id="professional-join-form" class="portal-form join-form">
+          <div class="join-form-heading">
+            <h3>Professional profile</h3>
+            <p>Share your trade, experience, and work area. Upload a credential for review.</p>
+          </div>
+          <label>Your name
+            <input name="name" autocomplete="name" maxlength="100" required />
+          </label>
+          <label>Email
+            <input name="email" type="email" autocomplete="email" maxlength="254" required />
+            <small>Your email is shared with clients only after your profile is verified.</small>
+          </label>
+          <label>Public contact phone (optional)
+            <input name="phone" type="tel" autocomplete="tel" maxlength="30" />
+          </label>
+          <label>Password (8 characters minimum)
+            <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?:(?=.*[^A-Za-z0-9\s]).{8,128}|.{12,128})" title="Use 8–128 characters with uppercase and lowercase letters and a number. Add a symbol, or use a Google suggested password of at least 12 characters." required />
+            <small>Use uppercase and lowercase letters and a number. Add a symbol, or use a Google suggested password of at least 12 characters.</small>
+          </label>
+          <label>Your profession
+            <select name="profession" id="join-profession" required>
+              <option value="">Loading professions…</option>
+            </select>
+          </label>
+          <label>Years of professional experience
+            <input name="yearsExperience" type="number" min="0" max="60" step="1" inputmode="numeric" required />
+            <small>Enter whole years, from 0 to 60.</small>
+          </label>
+          <fieldset class="notification-preferences">
+            <legend>Project notifications</legend>
+            <p>Choose how JengaLink may notify you when a client assigns you a project.</p>
+            <label><input type="checkbox" name="notificationChannels" value="email" /> Email</label>
+            <label><input type="checkbox" name="notificationChannels" value="sms" /> SMS text message</label>
+            <label><input type="checkbox" name="notificationChannels" value="whatsapp" /> WhatsApp</label>
+            <small>SMS and WhatsApp require a phone number in international format, such as +254712345678.</small>
+          </fieldset>
+          <fieldset class="location-fields">
+            <legend>Your current work location</legend>
+            <label>County
+              <select name="region" id="join-professional-region" required></select>
+            </label>
+            <label>Sub-county
+              <select name="district" id="join-professional-district" required disabled></select>
+            </label>
+            <label>Ward
+              <select name="ward" id="join-professional-ward" required disabled></select>
+            </label>
+          </fieldset>
+          <label>Professional registration or credential document
+            <input name="document" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required />
+            <small>PDF, JPEG, or PNG; maximum 5 MB.</small>
+          </label>
+          <button class="btn btn-primary" type="submit">Create professional account</button>
+          <p id="professional-join-status" class="portal-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <form id="supplier-join-form" class="portal-form join-form" hidden>
+          <div class="join-form-heading">
+            <h3>Supplier business profile</h3>
+            <p>List your business and upload a trading license for administrator review.</p>
+          </div>
+          <label>Business name
+            <input name="businessName" autocomplete="organization" maxlength="120" required />
+          </label>
+          <label>Contact person
+            <input name="contactName" autocomplete="name" maxlength="100" required />
+          </label>
+          <label>Email
+            <input name="email" type="email" autocomplete="email" maxlength="254" required />
+            <small>Your contact details are shared with clients only after your profile is verified.</small>
+          </label>
+          <label>Phone
+            <input name="phone" type="tel" autocomplete="tel" maxlength="30" required />
+          </label>
+          <label>Password (8 characters minimum)
+            <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?:(?=.*[^A-Za-z0-9\s]).{8,128}|.{12,128})" title="Use 8–128 characters with uppercase and lowercase letters and a number. Add a symbol, or use a Google suggested password of at least 12 characters." required />
+            <small>Use uppercase and lowercase letters and a number. Add a symbol, or use a Google suggested password of at least 12 characters.</small>
+          </label>
+          <label>Products or supply category
+            <select name="businessType" id="join-supplier-category" required>
+              <option value="">Loading categories…</option>
+            </select>
+          </label>
+          <label>Business description
+            <textarea name="description" maxlength="1000" rows="4" required></textarea>
+          </label>
+          <fieldset class="notification-preferences">
+            <legend>Project notifications</legend>
+            <p>Choose how JengaLink may notify you when a client selects your business.</p>
+            <label><input type="checkbox" name="notificationChannels" value="email" /> Email</label>
+            <label><input type="checkbox" name="notificationChannels" value="sms" /> SMS text message</label>
+            <label><input type="checkbox" name="notificationChannels" value="whatsapp" /> WhatsApp</label>
+            <small>SMS and WhatsApp require a phone number in international format, such as +254712345678.</small>
+          </fieldset>
+          <fieldset class="location-fields">
+            <legend>Business location</legend>
+            <label>County
+              <select name="region" id="join-supplier-region" required></select>
+            </label>
+            <label>Sub-county
+              <select name="district" id="join-supplier-district" required disabled></select>
+            </label>
+            <label>Ward
+              <select name="ward" id="join-supplier-ward" required disabled></select>
+            </label>
+          </fieldset>
+          <label>Business trading license
+            <input name="document" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required />
+            <small>PDF, JPEG, or PNG; maximum 5 MB.</small>
+          </label>
+          <button class="btn btn-primary" type="submit">Create supplier account</button>
+          <p id="supplier-join-status" class="portal-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <p class="join-footer">Already have a supplier/professional account? <a href="/login">Sign in</a></p>
+    </main>
+    <script src="sweetalert2.all.min.js"></script>
+    <script src="i18n.js?v=94"></script>
+    <script src="alerts.js"></script>
+    <script src="password-toggle.js"></script>
+    <script src="join.js"></script>
+  </body>
+</html>

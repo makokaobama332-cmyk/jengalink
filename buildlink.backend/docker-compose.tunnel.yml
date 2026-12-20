@@ -1,0 +1,26 @@
+# Public access override, matching the old `npm start` Cloudflare Tunnel behaviour:
+#   docker compose -f docker-compose.yml -f docker-compose.tunnel.yml up -d
+#
+# The tunnel credentials file stays on the host and is never copied into the image.
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: buildlink-cloudflared
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    command:
+      - tunnel
+      # This host has no IPv6 route; without this, cloudflared only tries IPv6
+      # edge addresses and the tunnel never connects (HTTP 530 on the site).
+      - --edge-ip-version
+      - "4"
+      - --no-autoupdate
+      - --config
+      - /etc/cloudflared/config.yml
+      - run
+      - jengalink-tunnel
+    volumes:
+      - ./cloudflared/config.docker.yml:/etc/cloudflared/config.yml:ro
+      - ${CLOUDFLARE_DIR}/${CLOUDFLARE_TUNNEL_ID}.json:/etc/cloudflared/credentials.json:ro

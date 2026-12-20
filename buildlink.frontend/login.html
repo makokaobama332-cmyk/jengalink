@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sign in to your JengaLink client, professional, supplier, or administrator account." />
+    <title>Sign in | JengaLink</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#1f3d32" />
+    <script src="pwa.js" defer></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="login-page">
+      <a class="brand" href="/" aria-label="JengaLink home">
+        <span class="brand-mark">J</span>
+        <span>JengaLink</span>
+      </a>
+      <label class="login-language-control" for="login-language-switch">
+        <span class="visually-hidden">Change language</span>
+        <select id="login-language-switch" class="language-switch" data-language-switch aria-label="Change language">
+          <option value="en">English</option>
+          <option value="sw">Kiswahili</option>
+        </select>
+      </label>
+      <section class="portal-card login-card">
+        <p class="eyebrow">Account sign in</p>
+        <h1>Welcome back</h1>
+        <p>Sign in to manage your client projects, professional profile, or supplier business.</p>
+        <form id="standalone-login-form" class="portal-form">
+          <label>Email
+            <input name="email" type="email" autocomplete="username" maxlength="254" required />
+          </label>
+          <label>Password
+            <input name="password" type="password" autocomplete="current-password" maxlength="128" required />
+          </label>
+          <button class="btn btn-primary" type="submit">Sign in</button>
+          <p id="standalone-login-status" class="portal-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="login-register-links">
+          <a class="btn btn-secondary" href="/request">Start a project</a>
+          <a class="btn btn-secondary" href="/join">Join as a supplier or professional</a>
+        </div>
+      </section>
+    </main>
+    <script src="i18n.js?v=94"></script>
+    <script src="password-toggle.js"></script>
+    <script src="login.js"></script>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Trades, credentials, and project requests for professionals on JengaLink." />
+    <title>For professionals | JengaLink</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#1f3d32" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="JengaLink" />
+    <script src="pwa.js" defer></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <nav class="nav container">
+          <a class="brand" href="/" aria-label="JengaLink home">
+            <span class="brand-mark">J</span>
+            <span>JengaLink</span>
+          </a>
+          <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="nav-menu">
+            <div class="nav-links">
+              <a href="/how-it-works">How it works</a>
+              <a href="/trust">Trust and safety</a>
+              <a href="/help">Help</a>
+            </div>
+            <div class="nav-actions">
+              <label class="language-switch-label" for="pro-language-switch">
+                <span class="visually-hidden">Change language</span>
+                <select id="pro-language-switch" class="language-switch" data-language-switch aria-label="Change language">
+                  <option value="en">English</option>
+                  <option value="sw">Kiswahili</option>
+                </select>
+              </label>
+              <a href="/join" class="btn btn-ghost">Join the marketplace</a>
+              <a href="/login" class="btn btn-ghost" data-auth-link>Sign in</a>
+              <a href="/request" class="btn btn-primary">Start a project</a>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <section class="section container page-hero">
+          <p class="eyebrow">For professionals</p>
+          <h1>List a trade, submit a credential, and respond to projects clients assign to you.</h1>
+          <p class="body-copy">A listing is recommended only after the credential is reviewed. Verified means the submitted credential or trading licence was reviewed. It is not a guarantee of workmanship, price, or reliability.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/join">Join as a professional</a>
+          </div>
+        </section>
+
+        <section class="section alternate">
+          <div class="container">
+            <div class="section-heading">
+              <p class="eyebrow">The 12 trades</p>
+              <h2>The people and skills behind a better build.</h2>
+            </div>
+            <ul class="trade-grid">
+              <li>Architect</li>
+              <li>Structural Engineer</li>
+              <li>Quantity Surveyor</li>
+              <li>Land Surveyor</li>
+              <li>Main Contractor</li>
+              <li>Mason</li>
+              <li>Electrician</li>
+              <li>Plumber</li>
+              <li>Roofer</li>
+              <li>Carpenter</li>
+              <li>Tiler</li>
+              <li>Cabinet Maker</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section container">
+          <div class="feature-grid cols-3">
+            <article class="feature-card">
+              <h3>Documents reviewed</h3>
+              <p>Administrators review credentials submitted by professionals before approving a listing.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Check the NCA register before major work</h3>
+              <p>A main contractor, mason, or structural engineer cannot join a house, commercial build, or renovation until an NCA number is on that profile. A stage cannot be paid while that number is missing. Open the National Construction Authority register and check the number yourself.</p>
+              <p><a href="https://nca.go.ke/" target="_blank" rel="noopener noreferrer">Check it on the NCA register</a></p>
+            </article>
+            <article class="feature-card">
+              <h3>Get matched to nearby jobs</h3>
+              <p>List your trade, upload a credential, and respond to projects assigned to you.</p>
+            </article>
+          </div>
+          <p class="section-more"><a href="/trust">Read the trust and safety rules</a></p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer-inner compact-footer">
+          <div>
+            <a class="brand footer-brand" href="/" aria-label="JengaLink"><span class="brand-mark">J</span><span>JengaLink</span></a>
+            <p>Helping clients, professionals, and suppliers find each other and move building projects forward.</p>
+            <ul class="footer-nav">
+              <li><a href="/how-it-works">How it works</a></li>
+              <li><a href="/trust">Trust and safety</a></li>
+              <li><a href="/help">Help</a></li>
+              <li><a href="/professionals">For professionals</a></li>
+              <li><a href="/suppliers">For suppliers</a></li>
+            </ul>
+          </div>
+          <div class="footer-cta">
+            <h3>Ready to build?</h3>
+            <p>Find the right team with JengaLink.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="/request">Start a project</a>
+              <a class="btn btn-secondary" href="/join">Join the marketplace</a>
+            </div>
+            <p class="email-contact">Prefer email? <a href="mailto:hello@getjengalink.co.ke">hello@getjengalink.co.ke</a></p>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script src="i18n.js?v=94"></script>
+    <script src="landing.js"></script>
+  </body>
+</html>

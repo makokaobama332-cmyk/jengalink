@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Request a verified construction team in Kenya with JengaLink." />
+    <title>Start a project | JengaLink</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#1f3d32" />
+    <script src="pwa.js" defer></script>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="sweetalert2.min.css" />
+  </head>
+  <body class="request-body">
+    <header class="topbar">
+      <nav class="nav container">
+        <a class="brand" href="/" aria-label="JengaLink home">
+          <span class="brand-mark">J</span>
+          <span>JengaLink</span>
+        </a>
+        <div class="nav-actions">
+          <label class="language-switch-label" for="request-language-switch">
+            <span class="visually-hidden">Change language</span>
+            <select id="request-language-switch" class="language-switch" data-language-switch aria-label="Change language">
+              <option value="en">English</option>
+              <option value="sw">Kiswahili</option>
+            </select>
+          </label>
+          <a href="/login" class="btn btn-ghost" data-auth-link>Sign in</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="request-page container">
+      <div class="request-intro">
+        <p class="eyebrow">Client project request</p>
+        <h1>Tell us what you are building.</h1>
+        <p id="request-intro-copy">Share location, trades, and details. After you send the brief, create a client password so you can choose your team from any device.</p>
+      </div>
+
+      <p id="request-step-progress" class="request-step-progress">Step 1 of 3</p>
+      <ol class="request-steps" aria-label="Request steps">
+        <li class="is-current" data-step-indicator="1">Contact and location</li>
+        <li data-step-indicator="2">Trades and supplies</li>
+        <li data-step-indicator="3">Project details</li>
+      </ol>
+
+      <form id="project-request-form" class="request-form portal-form" novalidate>
+        <div class="request-step is-active" data-step="1">
+          <h2>Who should we reach, and where is the site?</h2>
+          <label>
+            Your name
+            <input name="name" autocomplete="name" maxlength="100" required />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" autocomplete="email" maxlength="254" required />
+          </label>
+          <label>
+            Phone (optional)
+            <input name="phone" type="tel" autocomplete="tel" maxlength="30" />
+          </label>
+          <fieldset class="location-fields full-width">
+            <legend>Project location</legend>
+            <label>County
+              <select name="region" id="project-region" required></select>
+            </label>
+            <label>Sub-county
+              <select name="district" id="project-district" required disabled></select>
+            </label>
+            <label>Ward
+              <select name="ward" id="project-ward" required disabled></select>
+            </label>
+          </fieldset>
+        </div>
+
+        <div class="request-step" data-step="2" hidden>
+          <h2>What kind of build, and who do you need?</h2>
+          <label>
+            Project type
+            <select name="projectType" id="project-type" required>
+              <option value="">Loading project types…</option>
+            </select>
+          </label>
+          <label>
+            Estimated budget (KES, optional)
+            <input name="budgetKsh" type="number" min="1" step="1" inputmode="numeric" />
+          </label>
+          <fieldset class="choice-group full-width" id="project-trades" aria-describedby="trades-help">
+            <legend>Available professions you need</legend>
+            <p class="choice-selection-count" aria-live="polite">0 selected</p>
+            <div class="choice-options"></div>
+            <label class="choice-search-label">Search or filter professions
+              <input class="choice-search" type="search" placeholder="Type to filter professions" autocomplete="off" />
+            </label>
+            <small id="trades-help">Search, then check or uncheck as many professions as you need. Choose at least one.</small>
+          </fieldset>
+          <fieldset class="choice-group full-width" id="project-supplier-categories" aria-describedby="supplier-categories-help">
+            <legend>Available supply categories (optional)</legend>
+            <p class="choice-selection-count" aria-live="polite">0 selected</p>
+            <div class="choice-options"></div>
+            <label class="choice-search-label">Search or filter supplies
+              <input class="choice-search" type="search" placeholder="Type to filter supplies" autocomplete="off" />
+            </label>
+            <small id="supplier-categories-help">Choose any supply categories needed for your project.</small>
+          </fieldset>
+        </div>
+
+        <div class="request-step" data-step="3" hidden>
+          <h2>Describe the work</h2>
+          <label class="full-width">
+            Project details
+            <textarea name="details" rows="6" maxlength="2000" required></textarea>
+          </label>
+        </div>
+
+        <div class="full-width form-actions request-nav">
+          <button class="btn btn-secondary" type="button" id="request-back" hidden>Back</button>
+          <button class="btn btn-primary" type="button" id="request-next">Continue</button>
+          <button class="btn btn-primary" type="submit" hidden>Send project request</button>
+          <p id="project-request-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <dialog id="guest-project-access" class="project-account-dialog" aria-labelledby="project-account-dialog-title">
+        <div class="project-account-dialog-heading">
+          <span class="project-account-dialog-icon" aria-hidden="true">✓</span>
+          <p class="eyebrow">Project request received</p>
+          <h2 id="project-account-dialog-title">Secure your project access</h2>
+          <p>Create a client password now to save this project to your account and access it whenever you sign in.</p>
+        </div>
+        <form id="project-client-account-form" class="portal-form">
+          <label>Your name
+            <input id="project-account-name" name="name" autocomplete="name" maxlength="100" required />
+          </label>
+          <label>Email used for your project
+            <input id="project-account-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+          </label>
+          <div class="password-suggestion-row">
+            <p>Use 8–128 characters with uppercase and lowercase letters and a number. Add a symbol, or use a Google suggested password of at least 12 characters.</p>
+            <button id="suggest-client-password" class="btn btn-secondary" type="button">Suggest a strong password</button>
+          </div>
+          <label>Create password
+            <input id="project-account-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?:(?=.*[^A-Za-z0-9\s]).{8,128}|.{12,128})" title="Use 8–128 characters with uppercase and lowercase letters and a number. Add a symbol, or use a Google suggested password of at least 12 characters." required />
+          </label>
+          <label>Confirm password
+            <input id="project-account-password-confirm" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?:(?=.*[^A-Za-z0-9\s]).{8,128}|.{12,128})" title="Use 8–128 characters with uppercase and lowercase letters and a number. Add a symbol, or use a Google suggested password of at least 12 characters." required />
+          </label>
+          <output id="client-password-suggestion" class="client-password-suggestion" aria-live="polite" hidden></output>
+          <button class="btn btn-primary" type="submit">Create password and save project</button>
+          <p id="guest-project-access-status" class="portal-status" role="status" aria-live="polite"></p>
+          <button id="project-account-signin" class="project-account-signin" type="button">Already have a client account? Sign in</button>
+        </form>
+      </dialog>
+
+      <section class="client-reviews" aria-labelledby="client-reviews-heading">
+        <h4 id="client-reviews-heading">Your projects and reviews</h4>
+        <button id="refresh-client-reviews" class="btn btn-secondary" type="button">Refresh project updates</button>
+        <p id="client-reviews-status" class="portal-status" role="status" aria-live="polite"></p>
+        <div id="client-reviews" class="admin-list"></div>
+      </section>
+    </main>
+
+    <script src="sweetalert2.all.min.js"></script>
+    <script src="i18n.js?v=94"></script>
+    <script src="alerts.js"></script>
+    <script src="password-toggle.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

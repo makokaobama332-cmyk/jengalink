@@ -1,0 +1,33 @@
+# Production overlay for an always-on VPS.
+#
+# Usage, from this directory:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.tunnel.yml up -d --build
+#
+# Prepare the host directories once, before starting:
+#   sudo mkdir -p /srv/jengalink/data /srv/jengalink/backups
+#   sudo chown -R 1000:1000 /srv/jengalink/data /srv/jengalink/backups
+#
+# Keep HOST_IP=127.0.0.1 in .env: the Cloudflare Tunnel reaches the backend on the
+# Compose network, so no inbound port is opened on the VPS.
+
+services:
+  backend:
+    environment:
+      NODE_ENV: production
+    volumes:
+      # Host-backed data makes migrations and off-site backups straightforward.
+      - /srv/jengalink/data:/var/lib/buildlink
+      # Snapshots land here for rsync/rclone to copy off the machine.
+      - /srv/jengalink/backups:/var/lib/buildlink/backups
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  cloudflared:
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"

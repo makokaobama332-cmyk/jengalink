@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Manage your JengaLink projects, profile, and marketplace listings." />
+    <title>Workspace | JengaLink</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#1f3d32" />
+    <meta name="jengalink-api" content="https://api.getjengalink.co.ke" />
+    <script src="/api-base.js"></script>
+    <script src="pwa.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=94" />
+    <link rel="stylesheet" href="sweetalert2.min.css" />
+  </head>
+  <body class="app-body">
+    <header class="topbar">
+      <nav class="nav container">
+        <a class="brand" href="/" aria-label="JengaLink home">
+          <span class="brand-mark">J</span>
+          <span>JengaLink</span>
+        </a>
+        <div class="nav-actions">
+          <label class="language-switch-label" for="app-language-switch">
+            <span class="visually-hidden">Change language</span>
+            <select id="app-language-switch" class="language-switch" data-language-switch aria-label="Change language">
+              <option value="en">English</option>
+              <option value="sw">Kiswahili</option>
+            </select>
+          </label>
+          <a href="/request" class="btn btn-secondary" id="new-project-link">New project</a>
+          <button id="logout-button" class="btn btn-ghost" type="button">Sign out</button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="portal" class="workspace-shell container">
+      <section id="portal-dashboard" class="portal-dashboard">
+        <div class="portal-dashboard-heading">
+          <div>
+            <p class="eyebrow">Signed-in workspace</p>
+            <h3 id="dashboard-title" tabindex="-1"></h3>
+          </div>
+        </div>
+        <p id="dashboard-status" class="portal-status" role="status" aria-live="polite"></p>
+        <nav class="workspace-tabs" id="workspace-tabs" hidden></nav>
+
+                <article id="client-dashboard" class="client-app workspace-panel" data-workspace-panel="projects" hidden>
+          <aside class="client-app-nav" aria-label="Project sections">
+            <a class="client-app-brand" href="/" aria-label="JengaLink home">
+              <span class="brand-mark">J</span>
+              <span>JengaLink</span>
+            </a>
+            <nav class="client-app-menu">
+              <button type="button" class="client-nav-item is-active" data-client-panel="overview">Home</button>
+              <button type="button" class="client-nav-item" data-client-panel="team">My Team</button>
+              <button type="button" class="client-nav-item" data-client-panel="quotes">Quotes</button>
+              <button type="button" class="client-nav-item" data-client-panel="payments">Payments</button>
+              <button type="button" class="client-nav-item" data-client-panel="progress">Site Progress</button>
+              <button type="button" class="client-nav-item" data-client-panel="messages">Messages</button>
+              <button type="button" class="client-nav-item" data-client-panel="settings">Settings</button>
+            </nav>
+            <div class="client-app-help">
+              <strong class="client-app-help-title">Need help?</strong>
+              <p>Our support team is here to assist you.</p>
+              <a class="btn client-app-help-btn" href="mailto:hello@getjengalink.co.ke">
+                Contact support
+                <span class="client-app-help-email">hello@getjengalink.co.ke</span>
+              </a>
+            </div>
+          </aside>
+
+          <div class="client-app-stage">
+            <header class="client-app-topbar" id="client-app-topbar">
+              <div class="client-app-topbar-brand">
+                <span class="brand-mark">J</span>
+                <strong>JengaLink</strong>
+              </div>
+              <div class="client-app-top-actions">
+                <label class="client-project-switcher" id="client-project-switcher-wrap" hidden>
+                  <span class="visually-hidden">Switch project</span>
+                  <select id="client-project-switcher" aria-label="Switch project"></select>
+                </label>
+                <div class="client-app-top-cluster">
+                  <label class="language-switch-label" for="client-app-language-switch">
+                    <span class="visually-hidden">Change language</span>
+                    <select id="client-app-language-switch" class="language-switch" data-language-switch aria-label="Change language">
+                      <option value="en">English</option>
+                      <option value="sw">Kiswahili</option>
+                    </select>
+                  </label>
+                  <button type="button" id="client-app-bell" class="btn btn-ghost client-app-bell" aria-label="Messages">
+                    <span aria-hidden="true">🔔</span>
+                    <span id="client-app-bell-count" class="client-bell-count" hidden>0</span>
+                  </button>
+                </div>
+                <div class="client-app-top-cluster">
+                  <button id="refresh-client-reviews" class="btn btn-ghost" type="button">Refresh</button>
+                  <button type="button" class="btn btn-ghost" id="client-app-logout">Sign out</button>
+                </div>
+              </div>
+            </header>
+
+            <div class="client-app-body">
+            <p id="client-reviews-status" class="portal-status" role="status" aria-live="polite"></p>
+
+              <section id="client-panel-overview" class="client-panel" data-client-panel="overview">
+                <div class="pro-home-hero client-home-hero">
+                  <div class="pro-home-identity">
+                    <button type="button" id="client-home-photo-button" class="home-photo-button" aria-label="Upload profile photo">
+                      <span class="home-photo-frame">
+                        <img id="client-home-photo" class="pro-home-avatar" alt="" hidden />
+                        <span id="client-home-photo-fallback" class="pro-home-avatar-fallback" aria-hidden="true">👤</span>
+                      </span>
+                      <span id="client-home-photo-label" class="home-photo-label">Add photo</span>
+                    </button>
+                    <input id="client-home-photo-input" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden />
+                    <div>
+                      <strong id="client-home-name">Client</strong>
+                      <p id="client-app-project-title" class="record-meta">Your projects</p>
+                      <p id="client-app-project-place" class="record-meta"></p>
+                      <p id="client-home-photo-status" class="home-photo-status" role="status" aria-live="polite"></p>
+                    </div>
+                  </div>
+                  <span id="client-app-project-status" class="client-status-pill client-home-status" hidden></span>
+                </div>
+                <div class="pro-stat-grid client-home-stats">
+                  <article class="pro-stat-card">
+                    <strong id="client-stat-team">0</strong>
+                    <span>Team members</span>
+                  </article>
+                  <article class="pro-stat-card">
+                    <strong id="client-stat-quotes">0</strong>
+                    <span>Open quotes</span>
+                  </article>
+                  <article class="pro-stat-card">
+                    <strong id="client-stat-messages">0</strong>
+                    <span>Unread messages</span>
+                  </article>
+                </div>
+                <div class="pro-menu-card client-home-shortcut-menu">
+                  <h4 class="client-home-menu-title">Your menu</h4>
+                  <div class="client-home-menu-links">
+                    <button type="button" class="pro-menu-row" data-client-goto="team"><span>My Team</span><span aria-hidden="true">›</span></button>
+                    <button type="button" class="pro-menu-row" data-client-goto="quotes"><span>Quotes</span><span aria-hidden="true">›</span></button>
+                    <button type="button" class="pro-menu-row" data-client-goto="payments"><span>Payments</span><span aria-hidden="true">›</span></button>
+                    <button type="button" class="pro-menu-row" data-client-goto="messages"><span>Messages</span><span aria-hidden="true">›</span></button>
+                    <button type="button" class="pro-menu-row" data-client-goto="progress"><span>Site Progress</span><span aria-hidden="true">›</span></button>
+                    <button type="button" class="pro-menu-row" data-client-goto="settings"><span>Project settings</span><span aria-hidden="true">›</span></button>
+                  </div>
+                  <a class="pro-menu-row client-home-start-project" href="/request"><span>Start another project</span><span aria-hidden="true">›</span></a>
+                </div>
+                <div id="client-overview-brief" class="client-panel-stack"></div>
+                <div class="pro-menu-card client-verify-guide">
+                  <h4>Verification guide</h4>
+                  <ul class="client-guide-list">
+                    <li><span class="guide-dot is-good" aria-hidden="true"></span> Platform identity verified</li>
+                    <li><span class="guide-dot is-good" aria-hidden="true"></span> Professional registration verified</li>
+                    <li><span class="guide-dot is-warn" aria-hidden="true"></span> Registration not provided</li>
+                    <li><span class="guide-dot is-muted" aria-hidden="true"></span> Verification pending</li>
+                  </ul>
+                  <p class="record-meta">Kenyan construction work may require county approvals and NCA registration. Check credentials before you pay.</p>
+                  <a class="btn btn-secondary" href="/trust">Learn more about trust</a>
+                </div>
+                <div class="overview-all-projects" id="overview-other-projects" hidden>
+                  <div class="payment-section-head">
+                    <h6>Your other projects</h6>
+                    <p class="record-meta">Switch to another project to manage its team, quotes, and payments.</p>
+                  </div>
+                  <div id="client-account-requests" class="overview-project-list" aria-live="polite"></div>
+                </div>
+              </section>
+
+              <section id="client-panel-team" class="client-panel" data-client-panel="team" hidden>
+                <div class="client-panel-heading">
+                  <div>
+                    <h3>My Team</h3>
+                    <p>Your chosen professionals and suppliers for this project. Check responses and verification status here.</p>
+                  </div>
+                  <div class="client-team-cta">
+                    <button type="button" class="btn btn-primary" id="client-team-add-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="client-team-add-menu">+ Add to team</button>
+                    <div class="client-team-menu" id="client-team-add-menu" hidden role="menu">
+                      <button type="button" class="client-team-menu-item" role="menuitem" data-client-team-action="add-professional">Add professional</button>
+                      <button type="button" class="client-team-menu-item" role="menuitem" data-client-team-action="add-supplier">Add supplier</button>
+                      <button type="button" class="client-team-menu-item is-danger" role="menuitem" data-client-team-action="remove-member">Manage removals</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="client-team-list" class="client-panel-stack"></div>
+                <button type="button" class="client-add-tile" data-client-team-action="add-any">
+                  <span class="client-add-tile-icon" aria-hidden="true">+</span>
+                  <span>Add a professional or supplier</span>
+                </button>
+                <div id="client-team-manage" class="client-panel-stack" hidden></div>
+                <div class="client-control-banner">
+                  <div>
+                    <strong>You are in control</strong>
+                    <p>Message your team anytime. Add or remove members as the build progresses.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary" data-client-goto="messages">Message your team</button>
+                </div>
+              </section>
+
+              <section id="client-panel-payments" class="client-panel" data-client-panel="payments" hidden>
+                <div class="client-panel-heading">
+                  <div>
+                    <h3>Payments</h3>
+                    <p>Track payment stages for this project. Pay only after work is ready.</p>
+                  </div>
+                </div>
+                <div id="client-payments-host" class="client-panel-stack"></div>
+              </section>
+
+              <section id="client-panel-quotes" class="client-panel" data-client-panel="quotes" hidden>
+                <div class="client-panel-heading">
+                  <div>
+                    <h3>Quotes</h3>
+                    <p>Compare labour and material quotes by total delivered cost, then choose what to accept.</p>
+                  </div>
+                </div>
+                <div id="client-quotes-host" class="client-panel-stack"></div>
+              </section>
+
+              <section id="client-panel-progress" class="client-panel" data-client-panel="progress" hidden>
+                <div class="client-panel-heading">
+                  <div>
+                    <h3>Site Progress</h3>
+                    <p>Notes from you and your team about what is happening on site.</p>
+                  </div>
+                </div>
+                <div id="client-progress-host" class="client-panel-stack"></div>
+              </section>
+
+              <section id="client-panel-messages" class="client-panel" data-client-panel="messages" hidden>
+                <div class="client-panel-heading">
+                  <div>
+                    <h3>Messages</h3>
+                    <p>Project conversation with your professionals and suppliers.</p>
+                  </div>
+                </div>
+                <div id="client-messages-host" class="client-panel-stack"></div>
+              </section>
+
+              <section id="client-panel-settings" class="client-panel" data-client-panel="settings" hidden>
+                <div class="client-panel-heading">
+                  <div>
+                    <h3>Project Settings</h3>
+                    <p>Update request details or cancel this project while it is still editable.</p>
+                  </div>
+                </div>
+                <div id="client-settings-host" class="client-panel-stack"></div>
+          </section>
+
+              <div id="client-reviews" class="visually-hidden" aria-hidden="true"></div>
+            </div>
+
+            <nav class="pro-bottom-nav client-bottom-nav" aria-label="Client navigation">
+              <button type="button" class="pro-bottom-item is-active" data-client-panel="overview"><span aria-hidden="true">⌂</span><span>Home</span></button>
+              <button type="button" class="pro-bottom-item" data-client-panel="team"><span aria-hidden="true">▣</span><span>Team</span></button>
+              <button type="button" class="pro-bottom-item" data-client-panel="quotes"><span aria-hidden="true">₵</span><span>Quotes</span></button>
+              <button type="button" class="pro-bottom-item" data-client-panel="messages"><span aria-hidden="true">💬</span><span>Messages</span></button>
+              <button type="button" class="pro-bottom-item" data-client-panel="settings"><span aria-hidden="true">⚙</span><span>Settings</span></button>
+            </nav>
+          </div>
+        </article>
+
+<article id="professional-dashboard" class="pro-app workspace-panel" data-workspace-panel="profile" hidden>
+          <aside class="pro-app-nav" aria-label="Professional sections">
+            <a class="pro-app-brand" href="/" aria-label="JengaLink home">
+              <span class="brand-mark">J</span>
+              <span>JengaLink</span>
+            </a>
+            <nav class="pro-app-menu">
+              <button type="button" class="pro-nav-item is-active" data-pro-panel="home">Home</button>
+              <button type="button" class="pro-nav-item" data-pro-panel="projects">Projects</button>
+              <button type="button" class="pro-nav-item" data-pro-panel="messages">Messages</button>
+              <button type="button" class="pro-nav-item" data-pro-panel="profile">Profile</button>
+            </nav>
+            <div class="pro-app-help">
+              <strong class="pro-app-help-title">Need help?</strong>
+              <p>Our support team is here to assist you.</p>
+              <a class="btn pro-app-help-btn" href="mailto:hello@getjengalink.co.ke">
+                Contact support
+                <span class="pro-app-help-email">hello@getjengalink.co.ke</span>
+              </a>
+            </div>
+          </aside>
+
+          <div class="pro-app-stage">
+            <header class="pro-app-topbar" id="pro-app-topbar">
+              <div class="pro-app-topbar-brand">
+                <span class="brand-mark">J</span>
+                <strong>JengaLink</strong>
+              </div>
+              <div class="pro-app-top-actions">
+                <label class="language-switch-label pro-topbar-lang" for="pro-app-language-switch">
+                  <span class="visually-hidden">Change language</span>
+                  <select id="pro-app-language-switch" class="language-switch" data-language-switch aria-label="Change language">
+                    <option value="en">English</option>
+                    <option value="sw">Kiswahili</option>
+                  </select>
+                </label>
+                <button type="button" id="pro-app-bell" class="btn btn-ghost pro-app-bell" aria-label="Messages">
+                  <span aria-hidden="true">🔔</span>
+                  <span id="pro-app-bell-count" class="client-bell-count" hidden>0</span>
+                </button>
+                <button type="button" class="btn btn-ghost" id="pro-app-logout">Sign out</button>
+              </div>
+            </header>
+
+            <div class="pro-app-body">
+              <section id="pro-panel-home" class="pro-panel" data-pro-panel="home">
+                <div class="pro-home-hero">
+                  <div class="pro-home-identity">
+                    <button type="button" id="pro-home-photo-button" class="home-photo-button" aria-label="Upload profile photo">
+                      <span class="home-photo-frame">
+                        <img id="pro-home-photo" class="pro-home-avatar" alt="" hidden />
+                        <span id="pro-home-photo-fallback" class="pro-home-avatar-fallback" aria-hidden="true">👤</span>
+                      </span>
+                      <span class="home-photo-label">Add photo</span>
+                    </button>
+                    <input id="pro-home-photo-input" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden />
+                    <div>
+                      <strong id="pro-home-name">Professional</strong>
+                      <p id="pro-home-trade" class="record-meta"></p>
+                      <p id="pro-home-place" class="record-meta"></p>
+                      <p id="pro-home-photo-status" class="record-meta" role="status" aria-live="polite"></p>
+                    </div>
+                  </div>
+                </div>
+                <p id="professional-verification" class="portal-status pro-home-verify" role="status"></p>
+                <div class="pro-stat-grid">
+                  <article class="pro-stat-card">
+                    <strong id="pro-stat-projects">0</strong>
+                    <span>Assigned projects</span>
+                  </article>
+                  <article class="pro-stat-card">
+                    <strong id="pro-stat-quotes">0</strong>
+                    <span>Accepted quotes</span>
+                  </article>
+                  <article class="pro-stat-card">
+                    <strong id="pro-stat-docs">0</strong>
+                    <span>Verified docs</span>
+                  </article>
+                </div>
+                <div class="pro-menu-card">
+                  <h4>Your menu</h4>
+                  <button type="button" class="pro-menu-row" data-pro-goto="projects">
+                    <span>My projects</span>
+                    <span aria-hidden="true">›</span>
+                  </button>
+                  <button type="button" class="pro-menu-row" data-pro-goto="projects">
+                    <span>Quotes and payments</span>
+                    <span aria-hidden="true">›</span>
+                  </button>
+                  <button type="button" class="pro-menu-row" data-pro-goto="messages">
+                    <span>Messages</span>
+                    <span aria-hidden="true">›</span>
+                  </button>
+                  <button type="button" class="pro-menu-row" data-pro-goto="profile">
+                    <span>My profile</span>
+                    <span aria-hidden="true">›</span>
+                  </button>
+                </div>
+              </section>
+
+              <section id="pro-panel-projects" class="pro-panel" data-pro-panel="projects" hidden>
+                <div class="pro-panel-heading">
+                  <div>
+                    <h3>Assigned projects</h3>
+                    <p>Review projects, send labour quotes, and message the client.</p>
+                  </div>
+                </div>
+                <div class="pro-project-tabs" role="tablist" aria-label="Project filters">
+                  <button type="button" class="pro-project-tab is-active" data-pro-project-filter="active" role="tab" aria-selected="true">Active</button>
+                  <button type="button" class="pro-project-tab" data-pro-project-filter="past" role="tab" aria-selected="false">Past</button>
+                </div>
+                <div id="professional-requests" class="pro-project-list" aria-live="polite"></div>
+              </section>
+
+              <section id="pro-panel-messages" class="pro-panel" data-pro-panel="messages" hidden>
+                <div class="pro-panel-heading">
+                  <div>
+                    <h3>Messages</h3>
+                    <p>Project conversations with your clients.</p>
+                  </div>
+                </div>
+                <div id="professional-messages-host" class="pro-panel-stack"></div>
+              </section>
+
+              <section id="pro-panel-profile" class="pro-panel" data-pro-panel="profile" hidden>
+                <div class="pro-panel-heading">
+                  <div>
+                    <h3>My profile</h3>
+                    <p>How clients see you on JengaLink.</p>
+                  </div>
+                  <button type="button" class="btn btn-primary" data-pro-goto="profile-edit">Edit profile</button>
+                </div>
+                <article class="pro-profile-card">
+                  <div class="pro-profile-card-head">
+                    <img id="professional-photo-preview" class="pro-profile-avatar" alt="Your professional profile photo" hidden />
+                    <span id="professional-photo-placeholder" class="pro-profile-avatar-fallback">Add a profile photo to help clients recognize you.</span>
+                    <div>
+                      <strong id="profile-name"></strong>
+                      <p id="profile-profession" class="record-meta"></p>
+                      <p id="profile-location" class="record-meta"></p>
+                      <p id="profile-experience" class="record-meta"></p>
+                      <span id="pro-profile-verified-chip" class="member-chip is-good" hidden>Verified</span>
+                    </div>
+                  </div>
+                  <div class="pro-profile-block">
+                    <h6>Contact details</h6>
+                    <p id="profile-email" class="record-meta"></p>
+                    <p id="pro-profile-phone" class="record-meta"></p>
+                  </div>
+                  <div class="pro-profile-block">
+                    <h6>About me</h6>
+                    <p id="pro-profile-about" class="client-project-brief"></p>
+                  </div>
+                  <div id="pro-nca-warning" class="pro-warning-card" hidden>
+                    <strong>Registration number not provided</strong>
+                    <p>Add your NCA number so clients can check your registration before major work.</p>
+                    <button type="button" class="btn btn-secondary" data-pro-goto="profile-edit">Add NCA number</button>
+                  </div>
+                </article>
+                <div class="pro-menu-card">
+                  <button type="button" class="pro-menu-row" data-pro-goto="profile-verification">
+                    <span>Verification and documents</span>
+                    <span aria-hidden="true">›</span>
+                  </button>
+                  <button type="button" class="pro-menu-row" data-pro-goto="profile-portfolio">
+                    <span>Portfolio</span>
+                    <span aria-hidden="true">›</span>
+                  </button>
+                  <button type="button" class="pro-menu-row" data-pro-goto="profile-edit">
+                    <span>Edit profile</span>
+                    <span aria-hidden="true">›</span>
+                  </button>
+                </div>
+          </section>
+
+              <section id="pro-panel-profile-edit" class="pro-panel" data-pro-panel="profile-edit" hidden>
+                <div class="pro-panel-heading">
+                  <div>
+                    <h3>Edit profile</h3>
+                    <p>Update your details, photo, and notifications.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary" data-pro-goto="profile">Back to profile</button>
+                </div>
+                <div class="professional-photo-profile pro-edit-photo">
+            <form id="professional-photo-form" class="photo-upload-form">
+              <label>Passport-style professional photo
+                <input name="photo" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required />
+                <small>Use a clear, front-facing head-and-shoulders photo. JPEG, PNG, or WebP; maximum 5 MB. Clients can see it after profile verification.</small>
+              </label>
+              <button class="btn btn-secondary" type="submit">Upload profile photo</button>
+              <p id="professional-photo-status" class="portal-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+          <form id="professional-profile-form" class="portal-form">
+            <label>Display name
+              <input name="name" maxlength="100" required />
+            </label>
+            <label>Phone (optional)
+              <input name="phone" type="tel" maxlength="30" />
+            </label>
+            <fieldset class="notification-preferences full-width">
+              <legend>Project notifications</legend>
+              <label><input type="checkbox" name="notificationChannels" value="email" /> Email</label>
+              <label><input type="checkbox" name="notificationChannels" value="sms" /> SMS text message</label>
+              <label><input type="checkbox" name="notificationChannels" value="whatsapp" /> WhatsApp</label>
+              <small>SMS and WhatsApp require an international phone number, such as +254712345678. You can opt out at any time.</small>
+            </fieldset>
+            <label>NCA registration number (optional)
+              <input name="ncaNumber" maxlength="40" placeholder="For example NCA 5" />
+              <small>Clients can check this number on the National Construction Authority register.</small>
+            </label>
+            <label>Profile summary
+              <textarea name="profile" maxlength="1000" rows="3"></textarea>
+            </label>
+            <label>Your profession
+              <select name="profession" id="professional-profile-profession" required></select>
+            </label>
+            <label>Years of professional experience
+              <input name="yearsExperience" type="number" min="0" max="60" step="1" inputmode="numeric" required />
+            </label>
+            <fieldset class="location-fields full-width">
+              <legend>Work location</legend>
+              <label>County
+                <select name="region" id="professional-profile-region" required></select>
+              </label>
+              <label>Sub-county
+                <select name="district" id="professional-profile-district" required disabled></select>
+              </label>
+              <label>Ward
+                <select name="ward" id="professional-profile-ward" required disabled></select>
+              </label>
+            </fieldset>
+                  <button class="btn btn-primary" type="submit">Save changes</button>
+            <p id="professional-profile-status" class="portal-status" role="status" aria-live="polite"></p>
+          </form>
+              </section>
+
+              <section id="pro-panel-profile-verification" class="pro-panel" data-pro-panel="profile-verification" hidden>
+                <div class="pro-panel-heading">
+                  <div>
+                    <h3>Verification and documents</h3>
+                    <p>Upload credentials for administrator review.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary" data-pro-goto="profile">Back to profile</button>
+                </div>
+                <ul id="pro-verification-checklist" class="pro-verify-list"></ul>
+                <div class="pro-info-card">
+                  <strong>NCA registration</strong>
+                  <p>For regulated work in Kenya, clients may check your number on the National Construction Authority register before you start.</p>
+                  <a href="https://nca.go.ke/" target="_blank" rel="noopener noreferrer">Open NCA register</a>
+                </div>
+          <section class="verification-upload">
+                  <h4>Upload required documents</h4>
+            <p>Upload a current professional credential or registration for administrator review. PDF, JPEG, or PNG; maximum 5 MB.</p>
+            <form id="professional-document-form" class="portal-form">
+              <label>Professional credential
+                <input name="document" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple required />
+              </label>
+              <button class="btn btn-secondary" type="submit">Upload for verification</button>
+              <p id="professional-document-status" class="portal-status" role="status" aria-live="polite"></p>
+            </form>
+            <div id="professional-documents" class="admin-list"></div>
+          </section>
+              </section>
+
+              <section id="pro-panel-profile-portfolio" class="pro-panel" data-pro-panel="profile-portfolio" hidden>
+                <div class="pro-panel-heading">
+                  <div>
+                    <h3>Portfolio</h3>
+                    <p>Photos and video of work you have done.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary" data-pro-goto="profile">Back to profile</button>
+                </div>
+                <section class="portfolio-upload" aria-labelledby="professional-portfolio-heading">
+                  <h4 id="professional-portfolio-heading">Your portfolio</h4>
+                  <p>Add photos and one video of work you have done. Clients can open your profile to read your summary and view them.</p>
+                  <form id="professional-portfolio-form" class="photo-upload-form">
+                    <label>Past work photo or video
+                      <input name="portfolio" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,.jpg,.jpeg,.png,.webp,.mp4,.webm" required />
+                      <small>JPEG, PNG, or WebP photos up to 8 MB. One MP4 or WebM video up to 50 MB. You can keep up to 6 files.</small>
+                    </label>
+                    <button class="btn btn-primary" type="submit">Save portfolio</button>
+                    <p id="professional-portfolio-status" class="portal-status" role="status" aria-live="polite"></p>
+                  </form>
+                  <div id="professional-portfolio" class="portfolio-manager"></div>
+                </section>
+              </section>
+            </div>
+
+            <nav class="pro-bottom-nav" aria-label="Professional navigation">
+              <button type="button" class="pro-bottom-item is-active" data-pro-panel="home">
+                <span aria-hidden="true">⌂</span>
+                <span>Home</span>
+              </button>
+              <button type="button" class="pro-bottom-item" data-pro-panel="projects">
+                <span aria-hidden="true">▣</span>
+                <span>Projects</span>
+              </button>
+              <button type="button" class="pro-bottom-item" data-pro-panel="messages">
+                <span aria-hidden="true">💬</span>
+                <span>Messages</span>
+              </button>
+              <button type="button" class="pro-bottom-item" data-pro-panel="profile">
+                <span aria-hidden="true">👤</span>
+                <span>Profile</span>
+              </button>
+            </nav>
+          </div>
+        </article>
+
+        <article id="supplier-dashboard" class="supplier-app workspace-panel" data-workspace-panel="business" hidden>
+          <aside class="pro-app-nav" aria-label="Supplier sections">
+            <a class="pro-app-brand" href="/" aria-label="JengaLink home">
+              <span class="brand-mark">J</span>
+              <span>JengaLink</span>
+            </a>
+            <nav class="pro-app-menu">
+              <button type="button" class="supplier-nav-item is-active" data-supplier-panel="home">Home</button>
+              <button type="button" class="supplier-nav-item" data-supplier-panel="offers">Project offers</button>
+              <button type="button" class="supplier-nav-item" data-supplier-panel="quotes">Quotes</button>
+              <button type="button" class="supplier-nav-item" data-supplier-panel="messages">Messages</button>
+              <button type="button" class="supplier-nav-item" data-supplier-panel="business">Business</button>
+              <button type="button" class="supplier-nav-item" data-supplier-panel="verification">Verification</button>
+            </nav>
+            <div class="pro-app-help">
+              <strong class="pro-app-help-title">Need help?</strong>
+              <p>Our support team is here to assist you.</p>
+              <a class="btn pro-app-help-btn" href="mailto:hello@getjengalink.co.ke">
+                Contact support
+                <span class="pro-app-help-email">hello@getjengalink.co.ke</span>
+              </a>
+            </div>
+          </aside>
+
+          <div class="pro-app-stage">
+            <header class="pro-app-topbar">
+              <div class="pro-app-topbar-brand">
+                <span class="brand-mark">J</span>
+                <strong>JengaLink</strong>
+              </div>
+              <div class="pro-app-top-actions">
+                <label class="language-switch-label" for="supplier-app-language-switch">
+                  <span class="visually-hidden">Change language</span>
+                  <select id="supplier-app-language-switch" class="language-switch" data-language-switch aria-label="Change language">
+                    <option value="en">English</option>
+                    <option value="sw">Kiswahili</option>
+                  </select>
+                </label>
+                <button type="button" id="supplier-app-bell" class="btn btn-ghost pro-app-bell" aria-label="Messages">
+                  <span aria-hidden="true">🔔</span>
+                  <span id="supplier-app-bell-count" class="client-bell-count" hidden>0</span>
+                </button>
+                <button type="button" class="btn btn-ghost" id="supplier-app-logout">Sign out</button>
+              </div>
+            </header>
+
+            <div class="pro-app-body">
+              <section id="supplier-panel-home" class="pro-panel" data-supplier-panel="home">
+                <div class="pro-home-hero">
+                  <div class="pro-home-identity">
+                    <button type="button" id="supplier-home-photo-button" class="home-photo-button" aria-label="Upload profile photo">
+                      <span class="home-photo-frame">
+                        <img id="supplier-home-photo" class="pro-home-avatar" alt="" hidden />
+                        <span id="supplier-home-photo-fallback" class="pro-home-avatar-fallback" aria-hidden="true">🏪</span>
+                      </span>
+                      <span class="home-photo-label">Add photo</span>
+                    </button>
+                    <input id="supplier-home-photo-input" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden />
+                    <div>
+                      <strong id="supplier-home-name">Supplier</strong>
+                      <p id="supplier-home-category" class="record-meta"></p>
+                      <p id="supplier-home-place" class="record-meta"></p>
+                      <p id="supplier-home-photo-status" class="record-meta" role="status" aria-live="polite"></p>
+                    </div>
+                  </div>
+                </div>
+                <p id="supplier-verification" class="portal-status pro-home-verify" role="status"></p>
+                <div class="pro-stat-grid">
+                  <article class="pro-stat-card">
+                    <strong id="supplier-stat-offers">0</strong>
+                    <span>Open offers</span>
+                  </article>
+                  <article class="pro-stat-card">
+                    <strong id="supplier-stat-quotes">0</strong>
+                    <span>Quotes sent</span>
+                  </article>
+                  <article class="pro-stat-card">
+                    <strong id="supplier-stat-messages">0</strong>
+                    <span>Unread messages</span>
+                  </article>
+                </div>
+                <div class="pro-menu-card">
+                  <h4>Your menu</h4>
+                  <button type="button" class="pro-menu-row" data-supplier-goto="offers"><span>Project offers</span><span aria-hidden="true">›</span></button>
+                  <button type="button" class="pro-menu-row" data-supplier-goto="quotes"><span>Material quotes</span><span aria-hidden="true">›</span></button>
+                  <button type="button" class="pro-menu-row" data-supplier-goto="messages"><span>Messages</span><span aria-hidden="true">›</span></button>
+                  <button type="button" class="pro-menu-row" data-supplier-goto="business"><span>Business profile</span><span aria-hidden="true">›</span></button>
+                  <button type="button" class="pro-menu-row" data-supplier-goto="verification"><span>Trading license</span><span aria-hidden="true">›</span></button>
+                  <button type="button" class="pro-menu-row" data-supplier-goto="portfolio"><span>Portfolio</span><span aria-hidden="true">›</span></button>
+                </div>
+              </section>
+
+              <section id="supplier-panel-offers" class="pro-panel" data-supplier-panel="offers" hidden>
+                <div class="pro-panel-heading">
+                  <div>
+                    <h3>Project offers</h3>
+                    <p>Projects that chose your business. Accept the offer, then send a material quote.</p>
+                  </div>
+                </div>
+                <div id="supplier-requests" class="pro-project-list" aria-live="polite"></div>
+              </section>
+
+              <section id="supplier-panel-quotes" class="pro-panel" data-supplier-panel="quotes" hidden>
+                <div class="pro-panel-heading">
+                  <div>
+                    <h3>Material quotes</h3>
+                    <p>Quotes you have sent, stock checks, and delivery updates.</p>
+                  </div>
+                </div>
+                <div id="supplier-quotes-host" class="pro-panel-stack"></div>
+              </section>
+
+              <section id="supplier-panel-messages" class="pro-panel" data-supplier-panel="messages" hidden>
+                <div class="pro-panel-heading">
+                  <div>
+                    <h3>Messages</h3>
+                    <p>Conversations on projects that selected your business.</p>
+                  </div>
+                </div>
+                <div id="supplier-messages-host" class="pro-panel-stack"></div>
+          </section>
+
+              <section id="supplier-panel-business" class="pro-panel" data-supplier-panel="business" hidden>
+                <div class="pro-panel-heading">
+                  <div>
+                    <h3>Business profile</h3>
+                    <p>Business details, contact number, and delivery terms.</p>
+                  </div>
+                </div>
+                <div class="professional-photo-profile pro-edit-photo">
+            <img id="supplier-photo-preview" alt="Your supplier profile photo" hidden />
+            <p id="supplier-photo-placeholder" class="empty-state">Add a photo of yourself or your business so clients can recognize your listing.</p>
+            <form id="supplier-photo-form" class="photo-upload-form">
+              <label>Supplier identification photo
+                <input name="photo" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required />
+                      <small>Upload a clear photo of the supplier contact or business. JPEG, PNG, or WebP; maximum 5 MB.</small>
+              </label>
+              <button class="btn btn-secondary" type="submit">Upload supplier photo</button>
+              <p id="supplier-photo-status" class="portal-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+          <form id="supplier-profile-form" class="portal-form">
+            <label>Business name
+              <input name="businessName" maxlength="120" required />
+            </label>
+            <label>Contact person
+              <input name="contactName" maxlength="100" required />
+            </label>
+            <label>Email
+              <input name="email" type="email" readonly />
+            </label>
+                  <label>Phone (Kenya: use +254…)
+                    <input name="phone" type="tel" maxlength="30" required placeholder="+254712345678" />
+                    <small>Use the international country code for Kenya (+254), not +255. SMS and WhatsApp need this format.</small>
+            </label>
+            <fieldset class="notification-preferences full-width">
+              <legend>Project notifications</legend>
+              <label><input type="checkbox" name="notificationChannels" value="email" /> Email</label>
+              <label><input type="checkbox" name="notificationChannels" value="sms" /> SMS text message</label>
+              <label><input type="checkbox" name="notificationChannels" value="whatsapp" /> WhatsApp</label>
+                    <small>SMS and WhatsApp require an international phone number, such as +254712345678.</small>
+            </fieldset>
+            <label>Products or supply category
+              <select name="businessType" required></select>
+            </label>
+            <label class="full-width">Business description
+              <textarea name="description" maxlength="1000" rows="3" required></textarea>
+            </label>
+            <fieldset class="location-fields full-width">
+              <legend>Business location</legend>
+              <label>County
+                <select name="region" id="supplier-profile-region" required></select>
+              </label>
+              <label>Sub-county
+                <select name="district" id="supplier-profile-district" required disabled></select>
+              </label>
+              <label>Ward
+                <select name="ward" id="supplier-profile-ward" required disabled></select>
+              </label>
+            </fieldset>
+                  <fieldset class="full-width supplier-delivery-fields">
+                    <legend>Delivery terms</legend>
+                    <label class="full-width">Delivery coverage
+                      <textarea name="deliveryCoverage" maxlength="300" rows="2" placeholder="Counties or towns you deliver to"></textarea>
+                    </label>
+                    <label>Typical lead time (days)
+                      <input name="leadTimeDays" type="number" min="1" max="365" step="1" inputmode="numeric" />
+                    </label>
+                    <label class="full-width">Minimum order or packaging notes
+                      <input name="minOrderNote" maxlength="200" placeholder="For example: minimum 5 tonnes, sold per bag" />
+                    </label>
+                  </fieldset>
+            <button class="btn btn-primary" type="submit">Save supplier profile</button>
+            <p id="supplier-profile-status" class="portal-status" role="status" aria-live="polite"></p>
+          </form>
+              </section>
+
+              <section id="supplier-panel-verification" class="pro-panel" data-supplier-panel="verification" hidden>
+                <div class="pro-panel-heading">
+                  <div>
+                    <h3>Trading license verification</h3>
+                    <p>Upload your current business trading license only. Other documents are not accepted as a license.</p>
+                  </div>
+                </div>
+                <ul id="supplier-verification-checklist" class="pro-verify-list"></ul>
+          <section class="verification-upload">
+                  <h4>Upload trading license</h4>
+                  <p>PDF, JPEG, or PNG; maximum 5 MB. Name the file clearly (for example Trading_License.pdf).</p>
+            <form id="supplier-document-form" class="portal-form">
+                    <label>Trading license file
+                <input name="document" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required />
+              </label>
+              <button class="btn btn-secondary" type="submit">Upload trading license</button>
+              <p id="supplier-document-status" class="portal-status" role="status" aria-live="polite"></p>
+            </form>
+            <div id="supplier-documents" class="admin-list"></div>
+          </section>
+              </section>
+
+              <section id="supplier-panel-portfolio" class="pro-panel" data-supplier-panel="portfolio" hidden>
+                <div class="pro-panel-heading">
+                  <div>
+                    <h3>Portfolio</h3>
+                    <p>Photos and video of supplies or completed deliveries.</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary" data-supplier-goto="business">Back to business</button>
+                </div>
+                <section class="portfolio-upload" aria-labelledby="supplier-portfolio-heading">
+                  <h4 id="supplier-portfolio-heading">Your portfolio</h4>
+                  <form id="supplier-portfolio-form" class="photo-upload-form">
+                    <label>Past work photo or video
+                      <input name="portfolio" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,.jpg,.jpeg,.png,.webp,.mp4,.webm" required />
+                      <small>JPEG, PNG, or WebP photos up to 8 MB. One MP4 or WebM video up to 50 MB. You can keep up to 6 files.</small>
+                    </label>
+                    <button class="btn btn-primary" type="submit">Save portfolio</button>
+                    <p id="supplier-portfolio-status" class="portal-status" role="status" aria-live="polite"></p>
+                  </form>
+                  <div id="supplier-portfolio" class="portfolio-manager"></div>
+                </section>
+              </section>
+            </div>
+
+            <nav class="pro-bottom-nav supplier-bottom-nav" aria-label="Supplier navigation">
+              <button type="button" class="pro-bottom-item is-active" data-supplier-panel="home"><span aria-hidden="true">⌂</span><span>Home</span></button>
+              <button type="button" class="pro-bottom-item" data-supplier-panel="offers"><span aria-hidden="true">▣</span><span>Offers</span></button>
+              <button type="button" class="pro-bottom-item" data-supplier-panel="quotes"><span aria-hidden="true">₵</span><span>Quotes</span></button>
+              <button type="button" class="pro-bottom-item" data-supplier-panel="messages"><span aria-hidden="true">💬</span><span>Messages</span></button>
+              <button type="button" class="pro-bottom-item" data-supplier-panel="business"><span aria-hidden="true">🏪</span><span>Business</span></button>
+            </nav>
+          </div>
+        </article>
+
+        <div id="admin-dashboard" class="admin-dashboard workspace-panel" data-workspace-panel="admin" hidden>
+          <section class="portal-card admin-visits" data-admin-panel="visits">
+            <h3>People today</h3>
+            <div id="admin-visit-count" aria-live="polite">Loading the visitor count…</div>
+            <h4>Signed in today</h4>
+            <ul id="admin-sign-ins" class="admin-sign-ins">
+              <li>Loading sign-in times…</li>
+            </ul>
+            <p class="admin-visit-note">Each person is counted once after they open a page today. The count uses Kenya time and does not store a name or address. Sign-in times below are for accounts that signed in today.</p>
+          </section>
+          <section class="portal-card" data-admin-panel="professionals">
+            <h3>Professional listings</h3>
+            <p>Update profiles and locations, enable listings, and verify professions before recommending them to clients.</p>
+            <div id="admin-professionals" class="admin-list" aria-live="polite"></div>
+          </section>
+          <section class="portal-card" data-admin-panel="suppliers">
+            <h3>Supplier listings</h3>
+            <p>Review supplier details, trading-license status, marketplace verification, and account access.</p>
+            <div id="admin-suppliers" class="admin-list" aria-live="polite"></div>
+          </section>
+          <section class="portal-card" data-admin-panel="documents">
+            <h3>Verification documents</h3>
+            <p>Privately review uploaded professional credentials and supplier trading licenses.</p>
+            <div id="admin-documents" class="admin-list" aria-live="polite"></div>
+          </section>
+          <section class="portal-card" data-admin-panel="requests">
+            <h3>Project requests</h3>
+            <p>Review incoming client briefs and update their progress.</p>
+            <div id="admin-requests" class="admin-list" aria-live="polite"></div>
+          </section>
+          <section class="portal-card" data-admin-panel="users">
+            <h3>All accounts</h3>
+            <p>Review role, verification, and access across the marketplace.</p>
+            <div id="admin-users" class="admin-list" aria-live="polite"></div>
+          </section>
+          <section class="portal-card" data-admin-panel="ratings">
+            <h3>Client feedback moderation</h3>
+            <p>Review ratings, comments, photos, and videos. Only feedback you approve is displayed to future clients.</p>
+            <div id="admin-ratings" class="admin-list" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="sweetalert2.all.min.js"></script>
+    <script src="i18n.js?v=94"></script>
+    <script src="alerts.js"></script>
+    <script src="script.js?v=94"></script>
+    <script>
+      fetch('/api/admin/visits').then((response) => {
+        if (!response.ok) throw new Error('The visitor count could not be loaded.');
+        return response.json();
+      }).then((visit) => {
+        const count = document.querySelector('#admin-visit-count');
+        const list = document.querySelector('#admin-sign-ins');
+        if (!count || !list) return;
+        const people = Number(visit.people);
+        count.textContent = people === 0
+          ? 'No one has opened JengaLink today'
+          : people === 1
+            ? '1 person opened JengaLink today'
+            : `${people} people opened JengaLink today`;
+        const roles = {
+          client: 'client',
+          professional: 'professional',
+          supplier: 'supplier',
+          admin: 'administrator',
+        };
+        const entries = Array.isArray(visit.signIns) ? visit.signIns : [];
+        list.replaceChildren();
+        if (!entries.length) {
+          const item = document.createElement('li');
+          item.textContent = 'No one has signed in today';
+          list.append(item);
+        } else {
+          entries.forEach((entry) => {
+            const item = document.createElement('li');
+            const role = roles[entry.role] || 'account';
+            item.textContent = `Signed in at ${entry.time}: ${entry.name}, ${role}`;
+            list.append(item);
+          });
+        }
+        window.JengaLinkI18n?.translateElement(count);
+        window.JengaLinkI18n?.translateElement(list);
+      }).catch(() => {
+        const count = document.querySelector('#admin-visit-count');
+        const list = document.querySelector('#admin-sign-ins');
+        if (count) count.textContent = 'The visitor count could not be loaded.';
+        if (!list) return;
+        list.replaceChildren();
+        const item = document.createElement('li');
+        item.textContent = 'Sign-in times could not be loaded.';
+        list.append(item);
+        window.JengaLinkI18n?.translateElement(count);
+        window.JengaLinkI18n?.translateElement(list);
+      });
+    </script>
+  </body>
+</html>

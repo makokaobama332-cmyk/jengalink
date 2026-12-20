@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Getjengalink connects you with top construction professionals, hardware materials, and services."
+    />
+    <title>Getjengalink | Top #1 Construction Marketplace</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#1f3d32" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="JengaLink" />
+    <script src="pwa.js" defer></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <nav class="nav container">
+          <a class="brand" href="/" aria-label="JengaLink home">
+            <span class="brand-mark">J</span>
+            <span>JengaLink</span>
+          </a>
+
+          <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <div class="nav-menu">
+            <div class="nav-links">
+              <a href="/how-it-works">How it works</a>
+              <a href="/trust">Trust and safety</a>
+              <a href="/help">Help</a>
+            </div>
+
+            <div class="nav-actions">
+              <label class="language-switch-label" for="main-language-switch">
+                <span class="visually-hidden">Change language</span>
+                <select id="main-language-switch" class="language-switch" data-language-switch aria-label="Change language">
+                  <option value="en">English</option>
+                  <option value="sw">Kiswahili</option>
+                </select>
+              </label>
+              <a href="/join" class="btn btn-ghost provider-join-link">Join the marketplace</a>
+              <a href="/login" class="btn btn-ghost" data-auth-link>Sign in</a>
+              <a href="/request" class="btn btn-primary">Start a project</a>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <main id="home" class="home-page">
+        <section class="hero container">
+          <div class="hero-copy">
+            <p class="eyebrow">Built for Kenya</p>
+            <h1>Find trusted construction professionals before you build.</h1>
+            <p class="lead">
+              Describe your project, choose your ward, and connect with verified local professionals and suppliers.
+            </p>
+            <div class="hero-actions">
+              <a href="/request" class="btn btn-primary">Start your project <span aria-hidden="true">→</span></a>
+              <a href="#workflow" class="btn btn-secondary">See how it works</a>
+            </div>
+            <p class="hero-account-link">Already have an account? <a href="/login">Sign in <span aria-hidden="true">&rarr;</span></a></p>
+            <p class="hero-note">Choose your location down to the ward. JengaLink matches your project with suitable verified professionals nearby, depending on provider availability.</p>
+          </div>
+        </section>
+
+        <section class="section container match-preview" aria-label="Illustrative project preview">
+          <div class="section-heading">
+            <p class="eyebrow">Illustrative project preview</p>
+            <h2>Example of a matched team.</h2>
+            <p class="body-copy">Example of how matched professionals may appear. Actual recommendations depend on your project location, trade requirements, verification status, and provider availability.</p>
+          </div>
+          <div class="match-board">
+            <div class="dashboard-card main-card">
+              <div class="panel-header">
+                <span class="status-dot"></span>
+                <span>Project Match</span>
+              </div>
+              <div class="project-summary">
+                <div>
+                  <p class="muted">Project</p>
+                  <h3>Maisonette • Nairobi</h3>
+                </div>
+                <span class="pill success">Example only</span>
+              </div>
+              <div class="team-grid">
+                <div class="team-member">
+                  <div class="avatar blue">A</div>
+                  <div>
+                    <strong>Anne K.</strong>
+                    <span>Architect</span>
+                  </div>
+                </div>
+                <div class="team-member">
+                  <div class="avatar orange">S</div>
+                  <div>
+                    <strong>Sam M.</strong>
+                    <span>Engineer</span>
+                  </div>
+                </div>
+                <div class="team-member">
+                  <div class="avatar green">E</div>
+                  <div>
+                    <strong>Esther N.</strong>
+                    <span>Electrician</span>
+                  </div>
+                </div>
+                <div class="team-member">
+                  <div class="avatar purple">P</div>
+                  <div>
+                    <strong>Peter T.</strong>
+                    <span>Plumber</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="match-notes">
+              <div class="floating-card">
+                <span class="mini-label">Your next step</span>
+                <strong>Choose your team</strong>
+                <small>Review verified matches</small>
+              </div>
+              <div class="floating-card">
+                <span class="mini-label">Local matching</span>
+                <strong>Start nearby</strong>
+                <small>Then expand by sub-county and county</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="workflow" class="section alternate">
+          <div class="container">
+            <div class="section-heading">
+              <p class="eyebrow">Four steps</p>
+              <h2>How JengaLink works.</h2>
+            </div>
+            <div class="timeline">
+              <div class="timeline-step">
+                <span class="step-number">1</span>
+                <div>
+                  <h3>Describe your project.</h3>
+                  <p>Share the job, the ward, and the trades you need.</p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <span class="step-number">2</span>
+                <div>
+                  <h3>Review matched professionals.</h3>
+                  <p>Compare verified professionals and choose your team.</p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <span class="step-number">3</span>
+                <div>
+                  <h3>Compare labour and material quotes.</h3>
+                  <p>Ask suppliers for written prices, or continue without materials.</p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <span class="step-number">4</span>
+                <div>
+                  <h3>Track work and payments.</h3>
+                  <p>Approve a stage when you are ready, and keep a record of what you paid.</p>
+                </div>
+              </div>
+            </div>
+            <p class="section-more"><a href="/how-it-works">Read the full process</a></p>
+          </div>
+        </section>
+
+        <section class="section" id="paths">
+          <div class="container">
+            <div class="section-heading">
+              <p class="eyebrow">One marketplace, three paths</p>
+              <h2>Clients, professionals, and suppliers each have a clear next step.</h2>
+            </div>
+            <div class="feature-grid cols-3">
+              <article class="feature-card highlight">
+                <p class="mini-label">Clients</p>
+                <h3>Request a team</h3>
+                <p>Share the job and compare written quotes before you choose.</p>
+                <a class="btn btn-primary" href="/request">Start a project</a>
+              </article>
+              <article class="feature-card">
+                <p class="mini-label">Professionals</p>
+                <h3>Get matched to nearby jobs</h3>
+                <p>List your trade, upload a credential, and respond to projects assigned to you.</p>
+                <a class="btn btn-secondary" href="/join">Join as a professional</a>
+                <p class="card-note"><a href="/professionals">See the trades and the credential requirements.</a></p>
+              </article>
+              <article class="feature-card">
+                <p class="mini-label">Suppliers</p>
+                <h3>Reach active building sites</h3>
+                <p>Register your category and trading licence, then accept supply requests from clients.</p>
+                <a class="btn btn-secondary" href="/join">Register your business</a>
+                <p class="card-note"><a href="/suppliers">See the supply categories and the delivery requirements.</a></p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="why" class="section alternate">
+          <div class="container">
+            <div class="section-heading">
+              <p class="eyebrow">Why trust JengaLink?</p>
+              <h2>Clients connect with trusted, qualified experts verified by JengaLink.</h2>
+              <p class="body-copy">Verified means the submitted credential or trading licence was reviewed. It is not a guarantee of workmanship, price, or reliability.</p>
+            </div>
+            <div class="feature-grid cols-3">
+              <article class="feature-card">
+                <h3>Reviewed credentials and licences</h3>
+                <p>Professional credentials and supplier trading licences are reviewed before a listing is recommended.</p>
+              </article>
+              <article class="feature-card">
+                <h3>Written quotes you can compare</h3>
+                <p>Labour quotes and material quotes are written down, including delivery and offloading, so you can compare them before you commit.</p>
+              </article>
+              <article class="feature-card">
+                <h3>A record of each stage you approve</h3>
+                <p>On a build with stage records, you pay the professional directly after you approve the stage. JengaLink stores the approval and the M-Pesa reference. JengaLink does not hold the money and does not charge a fee.</p>
+              </article>
+            </div>
+            <p class="section-more"><a href="/trust">Read the trust and safety rules</a></p>
+          </div>
+        </section>
+
+        <section id="confidence" class="section container">
+          <div class="section-heading">
+            <p class="eyebrow">Build with confidence</p>
+            <h2>Check the work before you pay.</h2>
+            <p class="body-copy">Three checks before money changes hands. The full rules are on the trust and safety page.</p>
+          </div>
+          <div class="feature-grid cols-3">
+            <article class="feature-card">
+              <h3>Pay a recorded stage after inspection</h3>
+              <p>On a project that uses stage records, a stage stays unpaid until the professional marks it ready, you accept a written labour quote, and you confirm that you inspected it. You then pay the professional directly. A quick repair can use a simpler process.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Confirm stock before you accept a quote</h3>
+              <p>A materials quote on JengaLink includes delivery and offloading, even when that cost is zero because you will collect the goods. The quote cannot be accepted until the supplier confirms the goods are still in stock. Count the items before you pay the supplier. JengaLink does not take that payment.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Check the register yourself</h3>
+              <p>Check the NCA number and the county approval yourself. JengaLink does not issue licences or submit permit applications.</p>
+            </article>
+          </div>
+          <p class="section-more"><a href="/trust">Read the full rules</a></p>
+        </section>
+
+        <section id="trades" class="section alternate">
+          <div class="container">
+            <div class="section-heading">
+              <p class="eyebrow">Popular construction roles</p>
+              <h2>Sample of available trade categories</h2>
+            </div>
+            <ul class="trade-grid">
+              <li>Architect</li>
+              <li>Structural Engineer</li>
+              <li>Main Contractor</li>
+              <li>Mason</li>
+              <li>Electrician</li>
+              <li>Plumber</li>
+            </ul>
+            <p class="section-more">
+              <a href="/professionals">See all 12 trades.</a>
+              <a href="/suppliers">See all 11 supply categories.</a>
+            </p>
+          </div>
+        </section>
+
+        <section id="faq" class="section faq-section" aria-labelledby="faq-heading">
+          <div class="container">
+            <div class="section-heading">
+              <p class="eyebrow">Common questions</p>
+              <h2 id="faq-heading">Four answers to start with.</h2>
+            </div>
+            <div class="faq-list">
+              <details>
+                <summary>How do I request help with a construction project?</summary>
+                <p>Enter your project type, location down to the ward, requested professions, and project details. After submitting, create a client password if you are signed out, choose your professionals, then add suppliers if needed.</p>
+              </details>
+              <details>
+                <summary>How are professionals recommended?</summary>
+                <p>JengaLink recommends active, verified professionals for each requested trade, ordering by location proximity and then client star scores. You can review the recommendations and choose your team.</p>
+              </details>
+              <details>
+                <summary>How do stage approvals and payments work?</summary>
+                <p>On projects using stage records, the professional marks a stage ready, you accept the itemized labour quote and confirm your inspection, then pay the professional directly. Record the M-Pesa reference against the stage. While a dispute is open, JengaLink will not record that stage as paid, and it will not record payment for another stage either. JengaLink records approvals and payment references but does not hold, send, or recover your money. A quick repair can use a simpler process.</p>
+              </details>
+              <details>
+                <summary>Does JengaLink issue licences or building approvals?</summary>
+                <p>No. JengaLink does not issue professional licences or county building approvals. Clients should verify applicable contractor registrations, professional credentials, electrical contractor licensing, and project registration requirements through the relevant official registers and authorities. County building approvals must be obtained through the appropriate county process. JengaLink does not submit these applications on your behalf.</p>
+              </details>
+            </div>
+            <p class="section-more"><a href="/help">See all questions</a></p>
+          </div>
+        </section>
+
+        <section class="section container public-feedback-section" aria-labelledby="public-feedback-heading">
+          <div class="section-heading">
+            <p class="eyebrow">Client experiences</p>
+            <h2 id="public-feedback-heading">What clients say about finished work.</h2>
+            <p class="body-copy">Comments, photos, and videos appear when a client sends them after the project is complete. Names and contact details are not shown.</p>
+          </div>
+          <div id="public-feedback" class="public-feedback-grid" aria-live="polite"></div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer-inner compact-footer">
+          <div>
+            <a class="brand footer-brand" href="/" aria-label="JengaLink">
+              <span class="brand-mark">J</span>
+              <span>JengaLink</span>
+            </a>
+            <p>Helping clients, professionals, and suppliers find each other and move building projects forward.</p>
+            <ul class="footer-nav">
+              <li><a href="/how-it-works">How it works</a></li>
+              <li><a href="/trust">Trust and safety</a></li>
+              <li><a href="/help">Help</a></li>
+              <li><a href="/professionals">For professionals</a></li>
+              <li><a href="/suppliers">For suppliers</a></li>
+            </ul>
+          </div>
+          <div class="footer-cta">
+            <h3>Ready to build?</h3>
+            <p>Find the right team with JengaLink.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="/request">Start a project</a>
+              <a class="btn btn-secondary" href="/join">Join the marketplace</a>
+            </div>
+            <p class="email-contact">Prefer email? <a href="mailto:hello@getjengalink.co.ke">hello@getjengalink.co.ke</a></p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="i18n.js?v=94"></script>
+    <script src="landing.js"></script>
+  </body>
+</html>
