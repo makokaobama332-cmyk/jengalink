@@ -1,20 +1,24 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,600;9..144,700&family=Outfit:wght@400;500;600;700&display=swap");
+
 :root {
-  --bg: #f3eee4;
-  --panel: #fffaf3;
-  --panel-alt: #efe4d2;
-  --ink: #1c1914;
-  --muted: #5c564c;
+  --bg: #f4efe6;
+  --panel: #fffcf7;
+  --panel-alt: #ebe3d4;
+  --ink: #14110d;
+  --muted: #6a6258;
   --line: rgba(28, 25, 20, 0.1);
-  --primary: #c45c26;
-  --primary-strong: #9a4318;
-  --primary-soft: #f8e3d4;
-  --accent: #e8b84a;
-  --accent-soft: #fff3d0;
+  --primary: #b4531a;
+  --primary-strong: #8a3b12;
+  --primary-soft: #f8e6d6;
+  --accent: #c9a227;
+  --accent-soft: #f7ecd0;
   --blue: #2563eb;
   --blue-soft: #dbeafe;
   --red: #dc2626;
-  --green: #1f3d32;
-  --shadow: 0 18px 40px rgba(28, 25, 20, 0.1);
+  --green: #16382c;
+  --shadow: 0 24px 50px rgba(20, 17, 13, 0.1);
+  --font: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Fraunces", "Times New Roman", serif;
 }
 
 * { box-sizing: border-box; }
@@ -25,9 +29,13 @@ html {
 
 body {
   margin: 0;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: linear-gradient(180deg, #f5f7fb 0%, #eef7f5 100%);
+  font-family: var(--font);
+  background:
+    radial-gradient(1200px 420px at 8% -10%, rgba(201, 162, 39, 0.12), transparent 50%),
+    radial-gradient(900px 380px at 110% 8%, rgba(22, 56, 44, 0.08), transparent 46%),
+    linear-gradient(180deg, #f7f3ea 0%, #efe8db 100%);
   color: var(--ink);
+  letter-spacing: 0.01em;
 }
 
 img {
@@ -6173,4 +6181,190 @@ textarea:focus-visible {
   .pro-app-stage {
     padding-bottom: 88px;
   }
+}
+
+/* Premium visual refresh */
+h1, h2, h3,
+.hero h1,
+.section-heading h2,
+.join-intro h1,
+.portal-card h1,
+.login-card h1,
+.footer-cta h3 {
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.topbar {
+  background: rgba(247, 243, 234, 0.72);
+  border-bottom-color: rgba(20, 17, 13, 0.08);
+}
+
+.brand {
+  letter-spacing: -0.03em;
+}
+
+.brand-mark {
+  background: linear-gradient(145deg, #16382c, #b4531a);
+  box-shadow: 0 10px 22px rgba(22, 56, 44, 0.22);
+}
+
+.nav-links {
+  font-size: 0.94rem;
+}
+
+.btn {
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary {
+  background: #16382c;
+  box-shadow: 0 14px 28px rgba(22, 56, 44, 0.22);
+}
+
+.btn-primary:hover {
+  background: #1f4a3a;
+  box-shadow: 0 16px 32px rgba(22, 56, 44, 0.28);
+}
+
+.hero {
+  min-height: min(760px, calc(100svh - 82px));
+}
+
+.hero::before {
+  background:
+    linear-gradient(105deg, rgba(10, 22, 18, 0.82) 0%, rgba(10, 22, 18, 0.58) 46%, rgba(10, 22, 18, 0.18) 100%),
+    linear-gradient(0deg, rgba(10, 22, 18, 0.35), transparent 42%),
+    url("assets/buildlink-team.png") center 42% / cover no-repeat;
+  border-radius: 0 0 48px 48px;
+}
+
+.hero h1 {
+  font-size: clamp(3.2rem, 6vw, 5.6rem);
+  line-height: 0.96;
+}
+
+.hero-copy .eyebrow {
+  color: #f6ecd0;
+  border-color: rgba(201, 162, 39, 0.35);
+  background: rgba(20, 17, 13, 0.28);
+  backdrop-filter: blur(10px);
+}
+
+.hero-actions .btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+.hero-note {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-trust li {
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.match-board {
+  padding: 18px;
+  border: 1px solid rgba(20, 17, 13, 0.08);
+  border-radius: 32px;
+  background: rgba(255, 252, 247, 0.7);
+  box-shadow: 0 30px 70px rgba(20, 17, 13, 0.08);
+}
+
+.feature-card,
+.timeline-step,
+.faq-list details,
+.join-card,
+.portal-card,
+.dashboard-card {
+  border-radius: 24px;
+  background: rgba(255, 252, 247, 0.88);
+  box-shadow: 0 18px 40px rgba(20, 17, 13, 0.05);
+}
+
+.feature-card.highlight {
+  background: linear-gradient(160deg, #f4ead3 0%, #fffcf7 58%);
+  border-color: rgba(180, 83, 26, 0.18);
+}
+
+.step-number {
+  background: linear-gradient(145deg, #16382c, #8a3b12);
+}
+
+.login-page {
+  background:
+    radial-gradient(700px 280px at 50% -8%, rgba(201, 162, 39, 0.16), transparent 55%),
+    linear-gradient(180deg, #16382c 0%, #f4efe6 42%);
+}
+
+.login-page .brand {
+  color: #f7f3ea;
+}
+
+.login-page .language-switch {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.login-card {
+  width: min(100%, 460px);
+  padding: 36px 32px;
+}
+
+.login-card h1 {
+  margin: 8px 0 10px;
+  font-size: 2.4rem;
+}
+
+.footer {
+  background: #13261b;
+  color: #f4efe6;
+}
+
+.footer .brand,
+.footer p,
+.footer-nav a,
+.email-contact a {
+  color: inherit;
+}
+
+.footer-inner {
+  border-top: 0;
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.footer .btn-secondary,
+.footer .btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+@media (max-width: 700px) {
+  .hero-trust { gap: 6px; }
+  .hero-trust li { font-size: 0.72rem; }
 }
